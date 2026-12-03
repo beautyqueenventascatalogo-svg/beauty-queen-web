@@ -1,7 +1,7 @@
 window.APP_CONFIG = {
   // 1. Credenciales del NUEVO proyecto Supabase (Beauty Queen)
-  SUPABASE_URL: "PEGA_AQUI_TU_PROJECT_URL",
-  SUPABASE_ANON_KEY: "PEGA_AQUI_TU_ANON_KEY",
+  SUPABASE_URL: "https://urwjfqytanfbsdpxfhqu.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_DOXXKnk3fO204CEWQoIhGw_epuLdYSz",
   STORAGE_BUCKET: "product-images",
 
   // 2. PIN para abrir el Panel de Administración (cámbialo por el que quieras)
