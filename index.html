@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Queen | Maquillaje, Skincare, Capilar y Corporal</title>
+  <meta name="description" content="Tienda virtual Beauty Queen en Colombia: maquillaje, skincare, capilar, corporal y accesorios. Envíos nacionales, contraentrega en Medellín y Valle de Aburrá y Plan Separe con el 10%." />
+  <meta name="theme-color" content="#e03c8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Beauty Queen" />
+
+  <!-- Íconos para pestaña, Safari / acceso directo y Android/PWA -->
+  <link rel="icon" type="image/png" sizes="32x32" href="logo-bq.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="logo-bq.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo-bq.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Open Graph / Vista previa al compartir enlace -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Beauty Queen | Catálogo de Belleza" />
+  <meta property="og:description" content="Maquillaje, Skincare, Capilar, Corporal y Accesorios. Pide fácil por WhatsApp." />
+  <meta property="og:image" content="logo-bq.png" />
+
+  <!-- Datos estructurados para Google (ayuda a identificar marca y logo) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Beauty Queen",
+    "logo": "https://TU-DOMINIO.vercel.app/logo-bq.png",
+    "image": "https://TU-DOMINIO.vercel.app/logo-bq.png",
+    "telephone": "+57-310-781-1253",
+    "areaServed": "CO",
+    "sameAs": [
+      "https://www.instagram.com/beautyqueen.co__",
+      "https://www.tiktok.com/@beautyqueen.co__"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior promocional -->
+  <div class="top-promo-bar">
+    <span>✨ Envíos gratis en Medellín y Valle de Aburrá desde <strong>$200.000</strong> de contado · Plan Separe con el <strong>10%</strong> 💖</span>
+  </div>
+
+  <!-- Encabezado principal -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <div class="brand-box" id="btnGoCatalog" role="button" tabindex="0">
+        <img src="logo-bq.png" alt="Logo Beauty Queen" class="brand-logo-img" />
+        <div>
+          <h1 class="brand-title">Beauty Queen</h1>
+          <p class="brand-subtitle">Maquillaje · Skincare · Capilar · Corporal</p>
+        </div>
+      </div>
+
+      <nav class="header-actions">
+        <button class="btn btn-soft" id="btnOpenInfo">ℹ️ Envíos y Políticas</button>
+        <button class="btn btn-soft" id="btnOpenEncargo">💌 Pedir por Encargo</button>
+        <button class="btn btn-outline-primary" id="btnToggleAdmin">🔐 Panel Gestión</button>
+        <button class="btn btn-primary cart-trigger" id="btnOpenCart">
+          🛍️ Carrito <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== VISTA TIENDA PÚBLICA ==================== -->
+  <main id="storeView">
+    <!-- Hero / Banner -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-script">¡Bienvenida a Beauty Queen!</span>
+          <h2>Las marcas más virales y recomendadas en un solo lugar</h2>
+          <p>
+            Productos originales de <strong>Maquillaje, Skincare, Capilar, Corporal y Accesorios</strong> a precios asequibles, con asesoría personalizada según tu tipo de piel y cabello.
+          </p>
+          <div class="hero-pills">
+            <span class="pill">🇨🇴 Envíos a toda Colombia</span>
+            <span class="pill">🛵 Contraentrega Medellín y Valle de Aburrá</span>
+            <span class="pill">💖 Plan Separe con el 10%</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>¿Buscas un producto específico?</h3>
+          <p>Filtra por categoría, selecciona tu marca favorita o pídelo por encargo si no aparece en stock.</p>
+          <div class="hero-quick-stats">
+            <div>
+              <strong id="statTotalProducts">0</strong>
+              <span>Productos</span>
+            </div>
+            <div>
+              <strong id="statTotalBrands">0</strong>
+              <span>Marcas</span>
+            </div>
+            <div>
+              <strong>2-3 días</strong>
+              <span>Entrega disp.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de Filtros Jerárquicos: Categoría -> Marca -> Disponibilidad -> Búsqueda -->
+    <section class="filters-section">
+      <div class="container">
+        <div class="category-tabs" id="categoryTabs">
+          <button class="cat-tab active" data-category="all">✨ Todas las categorías</button>
+        </div>
+
+        <div class="filter-controls-bar">
+          <div class="filter-group search-group">
+            <label for="searchInput">Buscar producto o marca</label>
+            <input type="search" id="searchInput" placeholder="Ej: rubor, serum, bioaqua, atenea, termo..." />
+          </div>
+
+          <div class="filter-group">
+            <label for="brandFilter">Marca (según categoría)</label>
+            <select id="brandFilter">
+              <option value="all">Todas las marcas</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="availabilityFilter">Disponibilidad</label>
+            <select id="availabilityFilter">
+              <option value="all">Todos (Disponible y Encargo)</option>
+              <option value="disponible">✅ Disponible inmediato</option>
+              <option value="por_encargo">📦 Por encargo (3-5 días)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sortFilter">Ordenar por</label>
+            <select id="sortFilter">
+              <option value="featured">Destacados / Recientes</option>
+              <option value="name_asc">Nombre A - Z</option>
+              <option value="price_asc">Precio: menor a mayor</option>
+              <option value="price_desc">Precio: mayor a menor</option>
+            </select>
+          </div>
+
+          <button class="btn btn-soft btn-clear-filters" id="btnClearFilters">Limpiar</button>
+        </div>
+
+        <!-- Pills rápidas de marcas de la categoría activa -->
+        <div class="brand-pills-row" id="brandPillsRow"></div>
+
+        <div class="results-meta">
+          <span id="resultsCounter">Cargando catálogo...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grilla de productos -->
+    <section class="catalog-section">
+      <div class="container">
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sección informativa resumida en el pie de catálogo -->
+    <section class="info-strip-section">
+      <div class="container info-cards-grid">
+        <div class="info-mini-card">
+          <h4>🚚 Envíos</h4>
+          <p><strong>Medellín y Valle de Aburrá:</strong> Miércoles y sábados (contraentrega disponible). Gratis desde $200.000 de contado.</p>
+          <p><strong>Nacional:</strong> Por transportadora (ej. Interrapidísimo), pagas el envío al recibir.</p>
+        </div>
+        <div class="info-mini-card">
+          <h4>💳 Medios de pago y Plan Separe</h4>
+          <p>Aceptamos <strong>Bancolombia, Nequi o efectivo</strong>.</p>
+          <p><strong>Plan Separe:</strong> Separa tus productos con el <strong>10%</strong> y te los enviamos cuando termines de pagar.</p>
+        </div>
+        <div class="info-mini-card">
+          <h4>💌 ¿No ves lo que buscas?</h4>
+          <p>Si buscas otro producto de nuestras marcas y no aparece en el catálogo, puedes solicitarlo <strong>por encargo</strong> (entrega en 3-5 días).</p>
+          <button class="btn btn-primary btn-sm" id="btnCardEncargo">Solicitar por WhatsApp</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VISTA PANEL DE ADMINISTRACIÓN ==================== -->
+  <section id="adminView" class="admin-section hidden">
+    <div class="container">
+      <div class="admin-topbar">
+        <div>
+          <span class="badge-admin">Panel Administrativo · Beauty Queen</span>
+          <h2>Gestión de Catálogo, Ventas y Finanzas</h2>
+        </div>
+        <div class="admin-topbar-actions">
+          <button class="btn btn-soft" id="btnRefreshAll">🔄 Actualizar datos</button>
+          <button class="btn btn-outline-primary" id="btnBackToStore">🛍️ Ver Catálogo Público</button>
+        </div>
+      </div>
+
+      <!-- KPIs rápidos -->
+      <div class="kpi-grid" id="adminKpiGrid">
+        <div class="kpi-card">
+          <span>Ventas Brutas</span>
+          <strong id="kpiVentasBrutas">$0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Total Recaudado</span>
+          <strong id="kpiRecaudado">$0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Por Cobrar (Crédito / Separe)</span>
+          <strong id="kpiPorCobrar">$0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Gastos Operativos</span>
+          <strong id="kpiGastos">$0</strong>
+        </div>
+        <div class="kpi-card highlight">
+          <span>Balance Neto Caja</span>
+          <strong id="kpiBalanceNeto">$0</strong>
+        </div>
+      </div>
+
+      <!-- Pestañas del Panel -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="tabInventory">📦 Inventario y Productos</button>
+        <button class="admin-tab" data-tab="tabBulkImport">📥 Carga Masiva Excel + Fotos</button>
+        <button class="admin-tab" data-tab="tabSales">🧾 Nueva Venta / Factura</button>
+        <button class="admin-tab" data-tab="tabCredits">💖 Créditos y Plan Separe</button>
+        <button class="admin-tab" data-tab="tabExpenses">💸 Gastos y Balance</button>
+        <button class="admin-tab" data-tab="tabCustomers">👩🏻 Clientes</button>
+        <button class="admin-tab" data-tab="tabAnalytics">📊 Análisis y Combos</button>
+      </div>
+
+      <!-- TAB 1: INVENTARIO -->
+      <div class="admin-panel active" id="tabInventory">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Gestión de Productos, Categorías y Marcas</h3>
+            <div class="panel-actions">
+              <button class="btn btn-soft" id="btnNewCategoryBrand">+ Categoría / Marca</button>
+              <button class="btn btn-primary" id="btnNewProduct">+ Nuevo Producto</button>
+            </div>
+          </div>
+
+          <div class="admin-filter-row">
+            <input type="search" id="adminSearchProduct" placeholder="Buscar en inventario por nombre, SKU o marca..." />
+            <select id="adminFilterCategory">
+              <option value="all">Todas las categorías</option>
+            </select>
+            <select id="adminFilterBrand">
+              <option value="all">Todas las marcas</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Imagen</th>
+                  <th>Producto</th>
+                  <th>Categoría</th>
+                  <th>Marca</th>
+                  <th>Costo</th>
+                  <th>Precio Venta</th>
+                  <th>Stock</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CARGA MASIVA EXCEL E IMÁGENES -->
+      <div class="admin-panel" id="tabBulkImport">
+        <div class="bulk-grid">
+          <!-- Paso A: Excel -->
+          <div class="panel-card">
+            <h3>1️⃣ Carga Masiva de Productos desde Excel</h3>
+            <p class="muted">
+              Sube un archivo <strong>.xlsx</strong> o <strong>.csv</strong> con las columnas:
+              <code>categoria</code>, <code>marca</code>, <code>nombre</code>, <code>precio_venta</code>, <code>costo</code>, <code>stock</code>, <code>disponibilidad</code> (<code>disponible</code> o <code>por_encargo</code>), <code>descripcion</code> y opcionalmente <code>imagen</code>.
+            </p>
+            <div class="bulk-actions">
+              <button class="btn btn-soft" id="btnDownloadTemplate">📄 Descargar Plantilla Excel (.xlsx)</button>
+            </div>
+            <div class="upload-dropzone">
+              <label for="excelFileInput" class="upload-label">
+                <strong>Seleccionar archivo Excel (.xlsx / .csv)</strong>
+                <span>Si una categoría o marca no existe, se crea automáticamente. Si el producto ya existe en esa marca/categoría, se actualiza su precio y stock.</span>
+              </label>
+              <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" />
+            </div>
+            <div id="excelImportLog" class="import-log"></div>
+          </div>
+
+          <!-- Paso B: Imágenes masivas -->
+          <div class="panel-card">
+            <h3>2️⃣ Carga Masiva de Imágenes por Nombre de Producto</h3>
+            <p class="muted">
+              Descarga las carpetas de imágenes de Google Drive a tu PC y selecciona aquí <strong>todas las fotos juntas</strong>. El sistema compara el nombre de cada archivo (sin extensión, sin tildes ni mayúsculas) con el nombre de tus productos y les asigna la foto automáticamente.
+            </p>
+            <div class="upload-dropzone">
+              <label for="bulkImagesInput" class="upload-label">
+                <strong>Seleccionar múltiples imágenes (.jpg, .png, .webp)</strong>
+                <span>Ejemplo: <code>RUBOR LIQUIDO ATENEA.jpg</code> se vinculará automáticamente al producto <em>Rubor Líquido Atenea</em>.</span>
+              </label>
+              <input type="file" id="bulkImagesInput" accept="image/*" multiple />
+            </div>
+            <div id="imagesImportLog" class="import-log"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: NUEVA VENTA / FACTURA -->
+      <div class="admin-panel" id="tabSales">
+        <div class="sales-layout">
+          <div class="panel-card">
+            <h3>Registrar Nueva Venta</h3>
+            <form id="saleForm" class="form-grid">
+              <div class="form-group">
+                <label>Nombre del Cliente *</label>
+                <input type="text" id="saleCustomerName" required placeholder="Ej: Laura Gómez" />
+              </div>
+              <div class="form-group">
+                <label>Teléfono / WhatsApp</label>
+                <input type="text" id="saleCustomerPhone" placeholder="Ej: 3001234567" />
+              </div>
+              <div class="form-group">
+                <label>Ciudad</label>
+                <input type="text" id="saleCustomerCity" value="Medellín" />
+              </div>
+              <div class="form-group">
+                <label>Dirección</label>
+                <input type="text" id="saleCustomerAddress" placeholder="Barrio, calle, apto..." />
+              </div>
+              <div class="form-group">
+                <label>Canal</label>
+                <select id="saleChannel">
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="directo">Directo</option>
+                  <option value="encargo">Por Encargo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Modalidad de Pago</label>
+                <select id="salePaymentMode">
+                  <option value="contado">Contado (100%)</option>
+                  <option value="plan_separe">Plan Separe (Abono inicial 10%)</option>
+                  <option value="credito">Crédito / Saldo pendiente</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Medio de Pago</label>
+                <select id="salePaymentMethod">
+                  <option value="nequi">Nequi</option>
+                  <option value="bancolombia">Bancolombia</option>
+                  <option value="efectivo">Efectivo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Entrega</label>
+                <select id="saleDeliveryMode">
+                  <option value="domicilio">Domicilio Medellín / Valle de Aburrá</option>
+                  <option value="contraentrega">Contra entrega (Medellín / Valle Aburrá)</option>
+                  <option value="envio_nacional">Envío Nacional (Transportadora)</option>
+                  <option value="recogida">Recogida</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Costo Envío ($)</label>
+                <input type="number" id="saleShippingCost" value="0" min="0" step="500" />
+              </div>
+              <div class="form-group">
+                <label>Descuento ($)</label>
+                <input type="number" id="saleDiscountAmount" value="0" min="0" step="500" />
+              </div>
+              <div class="form-group" id="initialPaidGroup">
+                <label>Abono Inicial ($)</label>
+                <input type="number" id="saleInitialPaid" value="0" min="0" step="500" />
+              </div>
+              <div class="form-group">
+                <label>Notas</label>
+                <input type="text" id="saleNotes" placeholder="Detalles de entrega o tono..." />
+              </div>
+
+              <div class="form-group full-width">
+                <label>Agregar Producto a la Venta</label>
+                <div class="add-item-bar">
+                  <select id="saleProductSelect"></select>
+                  <input type="number" id="saleItemQty" value="1" min="1" style="max-width: 90px;" />
+                  <button type="button" class="btn btn-soft" id="btnAddSaleItem">+ Agregar</button>
+                </div>
+              </div>
+
+              <div class="full-width">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Cant.</th>
+                      <th>Precio Unit.</th>
+                      <th>Subtotal</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="saleItemsBody"></tbody>
+                </table>
+              </div>
+
+              <div class="sale-summary-box full-width">
+                <div>Subtotal: <strong id="saleSubtotalDisplay">$0</strong></div>
+                <div>Total Factura: <strong id="saleTotalDisplay">$0</strong></div>
+                <button type="submit" class="btn btn-primary">✅ Guardar Venta y Descontar Stock</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Últimas Facturas / Ventas</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Modalidad</th>
+                    <th>Total</th>
+                    <th>Pagado</th>
+                    <th>Saldo</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="recentSalesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: CRÉDITOS Y PLAN SEPARE -->
+      <div class="admin-panel" id="tabCredits">
+        <div class="panel-card">
+          <h3>Cartera Activa: Créditos y Plan Separe (10%)</h3>
+          <p class="muted">Registra abonos parciales o totales. Cuando el saldo llega a $0, el pedido pasa automáticamente a <strong>Pagada</strong> y queda listo para despacho.</p>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Factura</th>
+                  <th>Cliente</th>
+                  <th>Teléfono</th>
+                  <th>Tipo</th>
+                  <th>Total</th>
+                  <th>Abonado</th>
+                  <th>Saldo Pendiente</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="creditsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: GASTOS Y BALANCE -->
+      <div class="admin-panel" id="tabExpenses">
+        <div class="sales-layout">
+          <div class="panel-card">
+            <h3>Registrar Gasto / Egreso</h3>
+            <form id="expenseForm" class="form-grid">
+              <div class="form-group">
+                <label>Categoría de Gasto</label>
+                <select id="expenseCategory">
+                  <option value="mercancia">Compra de mercancía / proveedores</option>
+                  <option value="domicilios">Domicilios / envíos</option>
+                  <option value="empaques">Empaques / bolsas / papelería</option>
+                  <option value="publicidad">Publicidad / pauta</option>
+                  <option value="operativo">Otros gastos operativos</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Descripción *</label>
+                <input type="text" id="expenseDescription" required placeholder="Ej: Reposición productos Atenea" />
+              </div>
+              <div class="form-group">
+                <label>Monto ($) *</label>
+                <input type="number" id="expenseAmount" required min="100" step="100" />
+              </div>
+              <div class="form-group">
+                <label>Medio de Pago</label>
+                <select id="expenseMethod">
+                  <option value="nequi">Nequi</option>
+                  <option value="bancolombia">Bancolombia</option>
+                  <option value="efectivo">Efectivo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" id="expenseDate" />
+              </div>
+              <div class="form-group full-width">
+                <button type="submit" class="btn btn-primary">💸 Registrar Gasto</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Historial de Gastos</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Categoría</th>
+                    <th>Descripción</th>
+                    <th>Medio</th>
+                    <th>Monto</th>
+                  </tr>
+                </thead>
+                <tbody id="expensesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: CLIENTES -->
+      <div class="admin-panel" id="tabCustomers">
+        <div class="panel-card">
+          <h3>Directorio de Clientes</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Teléfono</th>
+                  <th>Ciudad</th>
+                  <th>Dirección</th>
+                  <th>Registrado</th>
+                </tr>
+              </thead>
+              <tbody id="customersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: ANÁLISIS Y COMBOS -->
+      <div class="admin-panel" id="tabAnalytics">
+        <div class="panel-card">
+          <h3>Rentabilidad y Rotación por Producto</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Categoría</th>
+                  <th>Marca</th>
+                  <th>Stock Actual</th>
+                  <th>Unidades Vendidas</th>
+                  <th>Ingresos Brutos</th>
+                  <th>Utilidad Estimada</th>
+                </tr>
+              </thead>
+              <tbody id="analyticsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DRAWER CARRITO DE COMPRAS ==================== -->
+  <aside class="drawer-backdrop hidden" id="cartDrawerBackdrop">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>🛍️ Tu Pedido Beauty Queen</h3>
+        <button class="btn-close" id="btnCloseCart">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cartItemsContainer" class="cart-items-list"></div>
+
+        <div class="cart-checkout-form">
+          <h4>Datos para enviar tu pedido por WhatsApp</h4>
+          <input type="text" id="checkoutName" placeholder="Tu nombre completo *" />
+          <input type="text" id="checkoutCity" placeholder="Ciudad / Municipio (Ej: Medellín, Envigado, Bogotá)" value="Medellín" />
+          <input type="text" id="checkoutAddress" placeholder="Dirección de entrega (opcional si recoges)" />
+
+          <div class="two-cols">
+            <select id="checkoutPaymentMode">
+              <option value="contado">Pago de Contado</option>
+              <option value="plan_separe">Plan Separe (10%)</option>
+            </select>
+            <select id="checkoutPaymentMethod">
+              <option value="Nequi">Nequi</option>
+              <option value="Bancolombia">Bancolombia</option>
+              <option value="Efectivo / Contraentrega">Efectivo / Contraentrega</option>
+            </select>
+          </div>
+
+          <textarea id="checkoutNotes" rows="2" placeholder="Tonos, referencias o notas adicionales..."></textarea>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="shipping-progress" id="shippingProgressBox"></div>
+        <div class="cart-totals">
+          <div><span>Subtotal:</span> <strong id="cartSubtotal">$0</strong></div>
+          <div id="cartSepareRow" class="hidden"><span>Abono inicial Plan Separe (10%):</span> <strong id="cartSepareAmount">$0</strong></div>
+        </div>
+        <button class="btn btn-whatsapp full-width" id="btnSendWhatsAppOrder">
+          📲 Enviar Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL INFORMACIÓN Y TÉRMINOS ==================== -->
+  <div class="modal-backdrop hidden" id="infoModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>💖 Información, Envíos y Términos · Beauty Queen</h3>
+        <button class="btn-close" data-close-modal="infoModal">✕</button>
+      </div>
+      <div class="modal-body info-modal-grid">
+        <div class="info-block">
+          <h4>👑 ¿Quiénes somos?</h4>
+          <p>
+            <strong>Beauty Queen</strong> es una tienda virtual especializada en maquillaje, skincare, capilar, corporal y accesorios, creada para brindarte las marcas más virales, recomendadas y en tendencia del momento. Productos originales, de alta calidad y a precios asequibles, con asesoría personalizada según tu tipo de piel y cabello.
+          </p>
+        </div>
+        <div class="info-block">
+          <h4>🚚 Envíos</h4>
+          <ul>
+            <li><strong>Nacional:</strong> Por transportadora (ej. Interrapidísimo); el envío lo pagas al recibir.</li>
+            <li><strong>Medellín y Valle de Aburrá:</strong> Envíos miércoles y sábados (otro día urgente con adicional pequeño).</li>
+            <li><strong>Costo del envío:</strong> Varía según ubicación · <strong>Gratis desde $200.000 de contado</strong> en Medellín y Valle de Aburrá.</li>
+            <li><strong>Tiempos de entrega:</strong> Disponible 2–3 días · Por encargo 3–5 días · Fuera de Medellín según transportadora.</li>
+            <li><strong>Contra entrega:</strong> Disponible solo en Medellín y Valle de Aburrá.</li>
+            <li><strong>Reenvíos:</strong> Si no estás en casa o la dirección es incorrecta, se cobra un adicional por reenvío.</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>📜 Términos, Pagos y Plan Separe</h4>
+          <ul>
+            <li><strong>Ventas solo en Colombia</strong> (tienda virtual con domicilios nacionales).</li>
+            <li><strong>Medios de pago:</strong> Bancolombia, Nequi o efectivo.</li>
+            <li><strong>Plan Separe:</strong> Separa tus productos con el <strong>10%</strong> y te los enviamos cuando termines de pagar.</li>
+            <li><strong>Cambios:</strong> Solo por producto sin usar o producto incorrecto; tienes <strong>3 días</strong> para avisar. No se aceptan productos usados.</li>
+            <li><strong>Atención al cliente:</strong> Exclusivamente por WhatsApp (<strong>310 781 1253</strong>) · Instagram y TikTok: <strong>@beautyqueen.co__</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PEDIDO POR ENCARGO ==================== -->
+  <div class="modal-backdrop hidden" id="encargoModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💌 Solicitar Producto por Encargo</h3>
+        <button class="btn-close" data-close-modal="encargoModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">¿Buscas otro producto de nuestras marcas y no aparece en el catálogo? Escríbelo aquí y lo cotizamos directo por WhatsApp (entrega estimada 3–5 días).</p>
+        <form id="encargoForm" class="form-stack">
+          <input type="text" id="encargoName" required placeholder="Tu nombre *" />
+          <input type="text" id="encargoBrand" placeholder="Marca (Ej: Atenea, Montoc, Bioaqua, Milagros...)" />
+          <input type="text" id="encargoProduct" required placeholder="Nombre o descripción del producto que buscas *" />
+          <input type="text" id="encargoCity" placeholder="Tu ciudad" value="Medellín" />
+          <button type="submit" class="btn btn-whatsapp full-width">📲 Cotizar por Encargo en WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CREAR / EDITAR PRODUCTO ==================== -->
+  <div class="modal-backdrop hidden" id="productModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Nuevo Producto</h3>
+        <button class="btn-close" data-close-modal="productModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm" class="form-grid">
+          <input type="hidden" id="prodId" />
+          <div class="form-group full-width">
+            <label>Nombre del Producto *</label>
+            <input type="text" id="prodName" required />
+          </div>
+          <div class="form-group">
+            <label>Categoría *</label>
+            <select id="prodCategory" required></select>
+          </div>
+          <div class="form-group">
+            <label>Marca *</label>
+            <select id="prodBrand" required></select>
+          </div>
+          <div class="form-group">
+            <label>Costo ($)</label>
+            <input type="number" id="prodCost" value="0" min="0" step="100" />
+          </div>
+          <div class="form-group">
+            <label>Precio de Venta ($) *</label>
+            <input type="number" id="prodPrice" required min="0" step="100" />
+          </div>
+          <div class="form-group">
+            <label>Stock Actual</label>
+            <input type="number" id="prodStock" value="1" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Disponibilidad</label>
+            <select id="prodAvailability">
+              <option value="disponible">Disponible</option>
+              <option value="por_encargo">Por encargo</option>
+              <option value="agotado">Agotado</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Descripción / Tono / Presentación</label>
+            <input type="text" id="prodDescription" placeholder="Ej: Tono 02 Durazno · 15 ml" />
+          </div>
+          <div class="form-group full-width">
+            <label>Subir Imagen o Pegar URL</label>
+            <input type="file" id="prodImageFile" accept="image/*" />
+            <input type="url" id="prodImageUrl" placeholder="https://..." style="margin-top:6px;" />
+          </div>
+          <div class="form-group full-width">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="prodFeatured" /> Mostrar como producto destacado
+            </label>
+          </div>
+          <div class="form-group full-width">
+            <button type="submit" class="btn btn-primary full-width">💾 Guardar Producto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NUEVA CATEGORÍA O MARCA ==================== -->
+  <div class="modal-backdrop hidden" id="catBrandModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Gestionar Categorías y Marcas</h3>
+        <button class="btn-close" data-close-modal="catBrandModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="newCategoryForm" class="form-stack" style="margin-bottom: 18px;">
+          <h4>Nueva Categoría</h4>
+          <div class="add-item-bar">
+            <input type="text" id="newCatName" placeholder="Ej: Accesorios o Perfumería" required />
+            <button type="submit" class="btn btn-soft">Crear Categoría</button>
+          </div>
+        </form>
+        <form id="newBrandForm" class="form-stack">
+          <h4>Nueva Marca dentro de una Categoría</h4>
+          <select id="newBrandCategory" required></select>
+          <div class="add-item-bar">
+            <input type="text" id="newBrandName" placeholder="Ej: TRENDY, SAMY, KABA..." required />
+            <button type="submit" class="btn btn-primary">Crear Marca</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Beauty Queen</strong> · Maquillaje, Skincare, Capilar, Corporal y Accesorios
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/573107811253" target="_blank" rel="noopener">WhatsApp: 310 781 1253</a>
+        <a href="https://www.instagram.com/beautyqueen.co__" target="_blank" rel="noopener">Instagram: @beautyqueen.co__</a>
+        <a href="https://www.tiktok.com/@beautyqueen.co__" target="_blank" rel="noopener">TikTok: @beautyqueen.co__</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de notificaciones -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Librerías externas gratuitas vía CDN: Supabase JS v2 + SheetJS (Excel) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

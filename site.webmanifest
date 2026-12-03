@@ -1,0 +1,23 @@
+{
+  "name": "Beauty Queen",
+  "short_name": "Beauty Queen",
+  "description": "Maquillaje, Skincare, Capilar, Corporal y Accesorios en Colombia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#e03c8a",
+  "icons": [
+    {
+      "src": "logo-bq.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo-bq.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
